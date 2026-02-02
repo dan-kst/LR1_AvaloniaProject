@@ -1,9 +1,49 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LR1_AvaloniaProject.MainWindow"
-        Title="LR1_AvaloniaProject">
-    Welcome to Avalonia!
+        Title="Laboratory Work 1 - Revised"
+        Width="500" Height="600"
+        MinWidth="400" MinHeight="500"
+        x:Name="RootWindow">
+
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="15" x:Name="MainContainer">
+            
+            <!-- Text Interaction Section -->
+            <TextBlock Text="Text Controls" FontWeight="Bold" FontSize="18"/>
+            <TextBox x:Name="TextBox1" Watermark="Type input here..."/>
+            <TextBox x:Name="TextBox2" IsReadOnly="True" Watermark="Result output..."/>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="Copy Text" Click="ButtonCopy_Click"/>
+                <CheckBox x:Name="CheckVisible" Content="Visible" IsChecked="True" Checked="ToggleVisibility" Unchecked="ToggleVisibility"/>
+                <CheckBox x:Name="CheckEnabled" Content="Enabled" IsChecked="True" Checked="ToggleEnabled" Unchecked="ToggleEnabled"/>
+            </StackPanel>
+
+            <Separator/>
+
+            <!-- List Interaction Section -->
+            <TextBlock Text="List Management" FontWeight="Bold" FontSize="18"/>
+            
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <ComboBox x:Name="ComboBox1" Width="200">
+                    <ComboBoxItem>Option A</ComboBoxItem>
+                    <ComboBoxItem>Option B</ComboBoxItem>
+                    <ComboBoxItem>Option C</ComboBoxItem>
+                </ComboBox>
+                <!-- New Requirement: Add to list button -->
+                <Button Content="Add to List" Click="ButtonAddToList_Click" Background="LightGreen"/>
+            </StackPanel>
+
+            <ListBox x:Name="ListBox1" Height="150" DoubleTapped="ListBox_DoubleTapped"/>
+            
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="Clear List" Click="ButtonClear_Click" Width="120"/>
+                <Button Content="Random Style" Click="ButtonChangeStyle_Click" Width="120"/>
+            </StackPanel>
+
+            <Button Content="Exit Application" Click="ButtonExit_Click" HorizontalAlignment="Right" Background="Salmon"/>
+
+        </StackPanel>
+    </ScrollViewer>
 </Window>
